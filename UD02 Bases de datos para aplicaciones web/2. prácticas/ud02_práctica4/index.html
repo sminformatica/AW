@@ -2976,15 +2976,17 @@
 <p>Realiza las siguientes comprobaciones de forma individual utilizando phpMyAdmin para verificar el soporte completo de caracteres internacionales y emojis.</p>
 <h3 id="tareas-a-realizar">Tareas a Realizar</h3>
 <ol>
-<li><strong>Verificación de la Base de Datos en phpMyAdmin:</strong></li>
+<li>
+<p><strong>Verificación de la Base de Datos en phpMyAdmin:</strong></p>
+<ul>
 <li>Accede a <code>http://localhost/phpmyadmin</code> con el usuario <code>admin_smx</code>.</li>
 <li>Selecciona la base de datos <code>tienda_fuster</code>.</li>
-<li>
-<p>En la pestaña <strong>Operaciones</strong>, comprueba el bloque <em>Cotejamiento</em>. Si no estuviera en <code>utf8mb4_unicode_ci</code>, cámbialo en el desplegable y pulsa <strong>Continuar</strong>.</p>
+<li>En la pestaña <strong>Operaciones</strong>, comprueba el bloque <em>Cotejamiento</em>. Si no estuviera en <code>utf8mb4_unicode_ci</code>, cámbialo en el desplegable y pulsa <strong>Continuar</strong>.</li>
+</ul>
 </li>
 <li>
 <p><strong>Prueba de Inserción de Caracteres Especiales y Emojis:</strong></p>
-</li>
+<ul>
 <li>Abre la tabla <code>productos</code> de la base de datos <code>tienda_fuster</code>.</li>
 <li>Ve a la pestaña <strong>Insertar</strong> y añade un nuevo artículo con los siguientes datos:<ul>
 <li><code>referencia</code>: <code>SMX-EMOJI</code></li>
@@ -2994,8 +2996,8 @@
 <li><code>descripcion</code>: <code>Incluye crimpadora para conectores RJ-45, pelacables y comprobador tester. ¡Ideal para talleres de SMX! ⭐⭐⭐⭐⭐</code></li>
 </ul>
 </li>
-<li>
-<p>Haz clic en <strong>Continuar</strong>.</p>
+<li>Haz clic en <strong>Continuar</strong>.</li>
+</ul>
 </li>
 <li>
 <p><strong>Comprobación de Integridad:</strong></p>

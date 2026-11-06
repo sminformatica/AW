@@ -2887,13 +2887,17 @@
 </ol>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../img/Juegos%20de%20Caracteres.png" data-title="Juegos de Caracteres y Cotejamientos" data-desc-position="bottom"><img alt="Juegos de Caracteres y Cotejamientos" src="../../img/Juegos%20de%20Caracteres.png" title="Juegos de Caracteres y Cotejamientos"></a></p>
 <h2 id="25-la-importancia-de-utf8mb4-frente-a-utf8-tradicional-en-mariadbmysql">2.5 La Importancia de <code>utf8mb4</code> frente a <code>utf8</code> tradicional en MariaDB/MySQL</h2>
-<p>Históricamente, la implementación antigua llamada <code>utf8</code> en MySQL y MariaDB solo reservaba hasta <strong>3 bytes por carácter</strong>, cubriendo únicamente el plano multilingüe básico. Esto provocaba fallos graves cuando los usuarios introducían:
-* Caracteres tipográficos complejos o alfabetos orientales.
-* Símbolos matemáticos avanzados.
-* Emojis (que requieren 4 bytes completos en el estándar Unicode).</p>
-<p>Si un usuario inserta un emoji o un símbolo no soportado en una tabla configurada con <code>utf8</code> estándar de 3 bytes, el motor corta el texto a partir de ese carácter o genera un error de inserción.</p>
+<p>Históricamente, la implementación antigua llamada <code>utf8</code> en MySQL y MariaDB solo reservaba hasta <strong>3 bytes por carácter</strong>, cubriendo únicamente el plano multilingüe básico. Esto provocaba fallos graves cuando los usuarios introducían:</p>
 <ul>
-<li><strong>El Estándar Actual:</strong> <code>utf8mb4</code> (<strong>UTF-8 de 4 bytes</strong>), soportado de forma nativa en MariaDB y obligatorio para WordPress y la mayoría de aplicaciones web modernas.</li>
+<li>Caracteres tipográficos complejos o alfabetos orientales.</li>
+<li>Símbolos matemáticos avanzados.</li>
+<li>
+<p>Emojis (que requieren 4 bytes completos en el estándar Unicode).</p>
+<p>Si un usuario inserta un emoji o un símbolo no soportado en una tabla configurada con <code>utf8</code> estándar de 3 bytes, el motor corta el texto a partir de ese carácter o genera un error de inserción.</p>
+</li>
+<li>
+<p><strong>El Estándar Actual:</strong> <code>utf8mb4</code> (<strong>UTF-8 de 4 bytes</strong>), soportado de forma nativa en MariaDB y obligatorio para WordPress y la mayoría de aplicaciones web modernas.</p>
+</li>
 </ul>
 <h2 id="26-sufijos-y-reglas-de-los-cotejamientos-collations">2.6 Sufijos y Reglas de los Cotejamientos (<em>Collations</em>)</h2>
 <p>Al examinar un cotejamiento en phpMyAdmin, el nombre te indica su comportamiento exacto mediante su sufijo:</p>
@@ -2926,13 +2930,11 @@
 <ul>
 <li><strong>Recomendación para la web:</strong> <code>utf8mb4_unicode_ci</code> o <code>utf8mb4_spanish_ci</code> para entornos hispanohablantes y multilingües, garantizando búsquedas flexibles y ordenación alfabética correcta.</li>
 </ul>
-<div class="admonition info">
-<p class="admonition-title">Recurso Audiovisual</p>
+<details class="info">
+<summary>Recurso Audiovisual</summary>
 <p>Revisa este recurso formativo sobre codificaciones, diferencias entre UTF-8 y UTF-8mb4 y cotejamientos en bases de datos:</p>
-<ul>
-<li><a href="https://www.youtube.com/watch?v=kYv_8A3E72U">Qué es el Charset y Collation en MySQL y MariaDB</a></li>
-</ul>
-</div>
+<p><iframe width="560" height="315" src="https://www.youtube.com/embed/Jnb43wR5mYM?si=Ysiuf9VMtfLFSVY3" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen=""></iframe></p>
+</details>
 <div class="admonition danger">
 <p class="admonition-title">Corrupción de Datos (<em>Mojibake</em>)</p>
 <p>Si la base de datos está en <code>latin1</code> (ISO-8859-1) y la aplicación web envía datos en <code>UTF-8</code>, el texto guardado sufrirá corrupción visual permanente (por ejemplo, mostrando caracteres rotos como <code>Ã¡</code> en lugar de <code>á</code>). Configurar siempre la base de datos y la conexión en <code>utf8mb4</code> evita este fallo.</p>
